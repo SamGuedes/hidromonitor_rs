@@ -1,6 +1,14 @@
+import 'package:flutter/foundation.dart';
+
 class ApiConstants {
-  static const String graphqlUrl =
+  static const String _apiOficial =
       'https://redehidrometeorologica.defesacivil.rs.gov.br/graphql';
+
+  static const String _webProxyUrl = String.fromEnvironment('WEB_PROXY_URL');
+
+  static String get graphqlUrl =>
+      (kIsWeb && _webProxyUrl.isNotEmpty) ? _webProxyUrl : _apiOficial;
+
   static const String cliente = 'casa-militar-defesa-civil-rs';
 
   // Query exata exigida pela API (campos e ordem não podem ser alterados)
