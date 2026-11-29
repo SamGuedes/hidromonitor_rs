@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -86,8 +87,10 @@ class SobreScreen extends StatelessWidget {
                   width: double.infinity,
                   child: FilledButton.icon(
                     onPressed: () async {
-                      await NotificacaoService.mostrarNotificacaoTeste();
-                      if (context.mounted) {
+                      await NotificacaoService.mostrarNotificacaoTeste(
+                        context: context,
+                      );
+                      if (!kIsWeb && context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Notificação de teste enviada!'),

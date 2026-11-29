@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -481,8 +482,11 @@ class _TabRisco extends StatelessWidget {
             icon: const Icon(Icons.notifications_active_outlined),
             label: const Text('Testar notificação desta estação'),
             onPressed: () async {
-              await NotificacaoService.mostrarNotificacaoTeste(estacao: estacao);
-              if (context.mounted) {
+              await NotificacaoService.mostrarNotificacaoTeste(
+                context: context,
+                estacao: estacao,
+              );
+              if (!kIsWeb && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Notificação de teste disparada.'),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -22,8 +23,8 @@ class FavoritosScreen extends StatelessWidget {
             tooltip: 'Enviar notificação de teste',
             icon: const Icon(Icons.notifications_active_outlined),
             onPressed: () async {
-              await NotificacaoService.mostrarNotificacaoTeste();
-              if (context.mounted) {
+              await NotificacaoService.mostrarNotificacaoTeste(context: context);
+              if (!kIsWeb && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Notificação de teste disparada!'),
@@ -67,8 +68,8 @@ class FavoritosScreen extends StatelessWidget {
                     const SizedBox(height: 20),
                     OutlinedButton.icon(
                       onPressed: () async {
-                        await NotificacaoService.mostrarNotificacaoTeste();
-                        if (context.mounted) {
+                        await NotificacaoService.mostrarNotificacaoTeste(context: context);
+                        if (!kIsWeb && context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Notificação de teste disparada!'),
