@@ -25,7 +25,6 @@ class StatusBarWidget extends StatelessWidget {
     }
 
     final fmt = DateFormat('dd/MM HH:mm');
-    final atrasadas = service.totalAtrasadas;
 
     return Row(
       children: [
@@ -42,8 +41,7 @@ class StatusBarWidget extends StatelessWidget {
         const SizedBox(width: 6),
         Expanded(
           child: Text(
-            'Atualizado ${fmt.format(service.ultimaAtualizacao!)}'
-            '${atrasadas > 0 ? ' · $atrasadas com atraso' : ''}',
+            'Atualizado ${fmt.format(service.ultimaAtualizacao!)}',
             style: const TextStyle(color: Colors.white70, fontSize: 12),
             overflow: TextOverflow.ellipsis,
           ),
