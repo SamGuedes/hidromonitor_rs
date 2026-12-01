@@ -11,6 +11,7 @@ import '../../estacoes/screens/detalhe_estacao_screen.dart';
 import '../../estacoes/screens/lista_estacoes_screen.dart';
 import '../../favoritos/favoritos_screen.dart';
 import '../../mapa/screens/mapa_screen.dart';
+import '../../simulador/simulador_risco_screen.dart';
 import '../../sobre/sobre_screen.dart';
 import '../widgets/resumo_alertas_widget.dart';
 
@@ -196,6 +197,7 @@ class _HomeBody extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: ResumoAlertasWidget(resumo: service.resumoAlertas),
                   ),
+                  const SliverToBoxAdapter(child: _CardAtalhoSimulador()),
                   const SliverToBoxAdapter(
                     child: _SecaoTitulo('Estações em Atenção / Alerta'),
                   ),
@@ -427,6 +429,69 @@ class _CardResumoEstacao extends StatelessWidget {
               const SizedBox(width: 4),
               const Icon(Icons.chevron_right, color: Colors.grey, size: 20),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CardAtalhoSimulador extends StatelessWidget {
+  const _CardAtalhoSimulador();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+      child: Material(
+        color: AppTheme.azulMarinho,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const SimuladorRiscoScreen()),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppTheme.laranja.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.tune_rounded,
+                    color: AppTheme.laranja,
+                    size: 22,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Simulador de Cenário de Risco',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
+                      Text(
+                        'Teste limiares de chuva e rio em tempo real',
+                        style: TextStyle(color: Colors.white70, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.arrow_forward_ios,
+                    color: Colors.white70, size: 16),
+              ],
+            ),
           ),
         ),
       ),

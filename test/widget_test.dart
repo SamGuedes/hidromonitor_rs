@@ -107,4 +107,42 @@ void main() {
     expect(find.text('Serviço indisponível'), findsOneWidget);
     expect(find.text('Tentar novamente'), findsOneWidget);
   });
+
+  testWidgets('simulador de cenário reage aos botões de risco', (tester) async {
+    final mockClient = MockClient((_) async => http.Response(
+          jsonEncode({
+            'data': {
+              'tags_data': {
+                'qualle_meteorologia': [
+                  {
+                    'codigo': 'DCRS-00001',
+                    'name': {'general': 'Igrejinha'},
+                    'show': 'true',
+                    'timestamp': DateTime.now().toIso8601String(),
+                    'position': {'bacia': 'RS - Sinos', 'regiao': 'Metropolitana'},
+                    'data': {},
+                    'filter': {'relacao': {}},
+                  },
+                ],
+              },
+            },
+          }),
+          200,
+        ));
+
+    await tester.pumpWidget(HidroMonitorApp(
+      estacaoService: EstacaoService(client: mockClient),
+      favoritosService: FavoritosService(),
+      authService: AuthService(),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Simulador de Cenário de Risco'));
+    await tester.pumpAndSettle();
+    expect(find.text('Simulador de Cenário'), findsOneWidget);
+
+    await tester.tap(find.text('Emergência Crítica'));
+    await tester.pumpAndSettle();
+    expect(find.text('EMERGÊNCIA'), findsOneWidget);
+  });
 }
